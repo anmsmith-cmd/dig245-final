@@ -3,91 +3,462 @@
 
 <head>
     <title>BLACKJACK MULTIPLIED</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #88BF91;
+    font-family: 'Oswald', sans-serif;
+    overflow: hidden;
+}
+
+.screen {
+    background-color: #88BF91;
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: black;
+    text-align: center;
+}
+
+/* HEADINGS */
+
+h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: 48px;
+    line-height: 1.05;
+    margin: 0 0 25px;
+    font-weight: normal;
+}
+
+h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 23px;
+    margin: 5px;
+    color: #26775C;
+}
+
+p {
+    margin: 8px;
+}
+
+/* BUTTONS */
+
+button {
+    background-color: #E52B3A;
+    color: #FFF1AE;
+    border: none;
+    padding: 7px 25px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    min-width: 130px;
+}
+
+button:hover {
+    background-color: #C91F30;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* WELCOME SCREEN */
+
+#welcome h1 {
+    font-size: 46px;
+    margin-bottom: 25px;
+}
+
+#welcome p {
+    display: none;
+}
+
+#welcome button {
+    width: 185px;
+    height: 42px;
+    padding: 0;
+}
+
+
+/* HOW TO PLAY */
+
+.how-to-play {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+
+    color: #26775C;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.rules-popup {
+    display: none;
+
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+
+    width: 390px;
+    background-color: #26775C;
+    color: #88BF91;
+
+    padding: 15px;
+    text-align: left;
+    z-index: 10;
+}
+
+.how-to-play:hover .rules-popup,
+.how-to-play:focus-within .rules-popup {
+    display: block;
+}
+
+.rules-popup h3 {
+    color: #FFF1AE;
+    font-size: 20px;
+    text-align: center;
+    margin: 0 0 5px;
+}
+
+.rules-popup ul {
+    margin: 0;
+    padding-left: 25px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* GAME SCREEN */
+
+#game {
+    justify-content: flex-start;
+    padding-top: 35px;
+}
+
+#game h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+}
+
+.hands {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.hand {
+    background-color: #AED0B3;
+    border-radius: 16px;
+
+    width: 34%;
+    height: 190px;
+
+    padding: 10px;
+}
+
+.hand h2 {
+    margin: 0 0 8px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 105px;
+}
+
+.cards img {
+    width: 48px;
+    height: auto;
+}
+
+/* MULTIPLIER CARDS */
+
+.multiplier-card {
+    width: 48px;
+    height: 68px;
+
+    background-color: #26775C;
+    color: #FFF1AE;
+
+    border: 2px solid white;
+    border-radius: 4px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+}
+
+/* SCORES */
+
+.score {
+    color: #26775C;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+#message {
+    color: #26775C;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 15px 0 5px;
+}
+
+/* HIT AND STAND */
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 110px;
+    margin-top: 5px;
+}
+
+.game-buttons button {
+    width: 80px;
+    min-width: 80px;
+    height: 35px;
+    padding: 0;
+    font-size: 20px;
+}
+
+
+/* GAME DECORATIONS */
+
+.game-decoration {
+    position: absolute;
+    bottom: 35px;
+    font-size: 40px;
+    pointer-events: none;
+}
+
+.left-decoration {
+    left: 30px;
+}
+
+.right-decoration {
+    right: 30px;
+}
+
+
+/* RESULTS SCREEN */
+
+#results h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+#finalScores {
+    color: #26775C;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+#results button {
+    width: 185px;
+    height: 42px;
+    padding: 0;
+}
+
+
+
+
+    </style>
 </head>
 
 <body>
 
-    <h1>BLACKJACK MULTIPLIED</h1>
-    <p>Blackjack with a twist!</p>
+    <!-- WELCOME SCREEN -->
 
-    <!-- Welcome Screen -->
-    <div id="welcome">
-        <p>Play Blackjack against the computer.</p>
-        <p>Get as close to 21 as possible without going over!</p>
-        <p>Watch out for special 2x and 3x multiplier cards!</p>
+    <div id="welcome" class="screen">
 
-        <button onclick="startGame()">Start Game</button>
+        <h1>BLACKJACK<br>MULTIPLIED</h1>
+
+        <button onclick="startGame()">START GAME</button>
+
+        <div class="how-to-play" tabindex="0">
+
+            HOW TO PLAY?
+
+            <div class="rules-popup">
+
+                <h3>BLACKJACK MULTIPLIED RULES</h3>
+
+                <ul>
+                    <li>Goal: Get as close to 21 as possible without going over!</li>
+                    <li>Hit: Draw another card.</li>
+                    <li>Stand: Keep your current total.</li>
+                    <li>Card Values: Number cards equal their value, face cards = 10, and Aces = 1 or 11.</li>
+                    <li>Multiplier Cards: 2X doubles your score; 3X triples your score.</li>
+                    <li>Bust: Go over 21 and you lose!</li>
+                    <li>Win: Beat the dealer's score without busting. A tie is a push.</li>
+                </ul>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <!-- Game Screen -->
-    <div id="game" style="display:none;">
 
-        <h2>COMPUTER</h2>
-        <p id="computerCards">Cards: </p>
-        <p id="computerScore">Score: ?</p>
+    <!-- GAME SCREEN -->
 
-        <hr>
+    <div id="game" class="screen" style="display:none;">
 
-        <h2>YOU</h2>
-        <p id="playerCards">Cards: </p>
-        <p id="playerScore">Score: 0</p>
+        <h1>BLACKJACK MULTIPLIED</h1>
+
+        <div class="hands">
+
+            <!-- DEALER -->
+
+            <div class="hand">
+
+                <h2>DEALER</h2>
+
+                <div class="cards" id="computerCards"></div>
+
+                <p class="score" id="computerScore">Score: ?</p>
+
+            </div>
+
+
+            <!-- PLAYER -->
+
+            <div class="hand">
+
+                <h2>YOU</h2>
+
+                <div class="cards" id="playerCards"></div>
+
+                <p class="score" id="playerScore">Score: 0</p>
+
+            </div>
+
+        </div>
 
         <p id="message">Your turn!</p>
 
-        <button id="hitButton" onclick="hit()">Hit</button>
-        <button id="standButton" onclick="stand()">Stand</button>
+        <div class="game-buttons">
+
+            <button id="hitButton" onclick="hit()">HIT</button>
+
+            <button id="standButton" onclick="stand()">STAND</button>
+
+        </div>
+
+        <div class="game-decoration left-decoration">
+            🎲 🃏
+        </div>
+
+        <div class="game-decoration right-decoration">
+            🃏 🎲
+        </div>
 
     </div>
 
-    <!-- Results Screen -->
-    <div id="results" style="display:none;">
 
-        <h2 id="winner"></h2>
+    <!-- RESULTS SCREEN -->
+
+    <div id="results" class="screen" style="display:none;">
+
+        <h1 id="winner">YOU WIN!!</h1>
+
         <p id="finalScores"></p>
 
-        <button onclick="startGame()">Play Again</button>
+        <button onclick="startGame()">PLAY AGAIN</button>
 
     </div>
+
+
 
     <script>
 
-        // Game variables
+        // GAME VARIABLES
+
         let deck = [];
         let playerHand = [];
         let computerHand = [];
 
         let gameOver = false;
         let playerTurn = true;
+        let deckId = "";
 
 
-        // Create a deck of cards
-        function createDeck() {
+        // CREATE DECK USING THE API
 
-            deck = [];
+        async function createDeck() {
 
-            let suits = ["Hearts", "Diamonds", "Clubs", "Spades"];
+            // Get a new shuffled deck from the API
 
-            let values = [
-                "A", "2", "3", "4", "5", "6",
-                "7", "8", "9", "10", "J", "Q", "K"
-            ];
+            let response = await fetch(
+                "https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1"
+            );
 
-            // Add regular playing cards
-            for (let suit of suits) {
+            let data = await response.json();
 
-                for (let value of values) {
+            deckId = data.deck_id;
 
-                    deck.push({
-                        value: value,
-                        suit: suit,
-                        type: "regular"
-                    });
+            // Draw all 52 cards from the API
 
-                }
+            let cardResponse = await fetch(
+                "https://deckofcardsapi.com/api/deck/" + deckId + "/draw/?count=52"
+            );
 
-            }
+            let cardData = await cardResponse.json();
+
+            deck = cardData.cards.map(function(card) {
+
+                return {
+                    value: card.value,
+                    suit: card.suit,
+                    image: card.image,
+                    type: "regular"
+                };
+
+            });
+
 
             // Add special multiplier cards
+
             deck.push({
                 value: "2x",
                 type: "multiplier"
@@ -103,57 +474,79 @@
                 type: "multiplier"
             });
 
-            // Shuffle the deck
-            deck.sort(() => Math.random() - 0.5);
+
+            // Shuffle everything together
+
+            deck.sort(function() {
+                return Math.random() - 0.5;
+            });
 
         }
 
 
-        // Start or restart the game
-        function startGame() {
+        // START OR RESTART GAME
 
-            createDeck();
-
-            playerHand = [];
-            computerHand = [];
-
-            gameOver = false;
-            playerTurn = true;
+        async function startGame() {
 
             document.getElementById("welcome").style.display = "none";
             document.getElementById("results").style.display = "none";
-            document.getElementById("game").style.display = "block";
+            document.getElementById("game").style.display = "flex";
 
-            document.getElementById("hitButton").disabled = false;
-            document.getElementById("standButton").disabled = false;
+            document.getElementById("message").innerText = "Shuffling cards...";
 
-            document.getElementById("message").innerText = "Your turn!";
+            document.getElementById("hitButton").disabled = true;
+            document.getElementById("standButton").disabled = true;
 
-            // Deal two cards to each player
-            drawCard(playerHand);
-            drawCard(computerHand);
+            try {
 
-            drawCard(playerHand);
-            drawCard(computerHand);
+                await createDeck();
 
-            updateScreen();
+                playerHand = [];
+                computerHand = [];
 
-            // Check for an initial bust or blackjack
-            if (getScore(playerHand) > 21) {
-                endGame();
+                gameOver = false;
+                playerTurn = true;
+
+                // Deal two cards to each hand
+
+                drawCard(playerHand);
+                drawCard(computerHand);
+
+                drawCard(playerHand);
+                drawCard(computerHand);
+
+                document.getElementById("hitButton").disabled = false;
+                document.getElementById("standButton").disabled = false;
+
+                document.getElementById("message").innerText = "Your turn!";
+
+                updateScreen();
+
+                // Check for an initial bust or 21
+
+                if (getScore(playerHand) >= 21 ||
+                    getScore(computerHand) >= 21) {
+
+                    stand();
+
+                }
+
             }
-            else if (getScore(computerHand) > 21) {
-                endGame();
-            }
-            else if (getScore(playerHand) === 21 ||
-                     getScore(computerHand) === 21) {
-                endGame();
+
+            catch(error) {
+
+                document.getElementById("message").innerText =
+                    "Could not load cards. Please try again.";
+
+                console.log(error);
+
             }
 
         }
 
 
-        // Draw a card from the deck
+        // DRAW A CARD
+
         function drawCard(hand) {
 
             if (deck.length > 0) {
@@ -167,7 +560,8 @@
         }
 
 
-        // Calculate the score
+        // CALCULATE SCORE
+
         function getScore(hand) {
 
             let total = 0;
@@ -182,7 +576,7 @@
 
                 }
 
-                else if (card.value === "A") {
+                else if (card.value === "ACE") {
 
                     total += 11;
                     aces++;
@@ -190,9 +584,9 @@
                 }
 
                 else if (
-                    card.value === "K" ||
-                    card.value === "Q" ||
-                    card.value === "J"
+                    card.value === "KING" ||
+                    card.value === "QUEEN" ||
+                    card.value === "JACK"
                 ) {
 
                     total += 10;
@@ -207,7 +601,8 @@
 
             }
 
-            // Adjust Aces from 11 to 1 when needed
+            // Change Aces from 11 to 1 if needed
+
             while (total > 21 && aces > 0) {
 
                 total -= 10;
@@ -215,7 +610,8 @@
 
             }
 
-            // Apply multiplier cards
+            // Apply multiplier
+
             total = total * multiplier;
 
             return total;
@@ -223,52 +619,97 @@
         }
 
 
-        // Display the cards and scores
-        function updateScreen() {
+        // DISPLAY CARDS
 
-            let playerText = "";
-            let computerText = "";
+        function displayCards(hand, element, hideSecondCard) {
 
-            for (let card of playerHand) {
+            element.innerHTML = "";
 
-                playerText += card.value;
+            for (let i = 0; i < hand.length; i++) {
 
-                if (card.suit) {
-                    playerText += " of " + card.suit;
+                let card = hand[i];
+
+                // Hide dealer's second card during player's turn
+
+                if (hideSecondCard && i === 1) {
+
+                    let back = document.createElement("img");
+
+                    back.src = "https://deckofcardsapi.com/static/img/back.png";
+
+                    element.appendChild(back);
+
                 }
 
-                playerText += " | ";
+                else if (card.type === "multiplier") {
 
-            }
+                    let special = document.createElement("div");
 
-            for (let card of computerHand) {
+                    special.className = "multiplier-card";
 
-                computerText += card.value;
+                    special.innerText = card.value.toUpperCase();
 
-                if (card.suit) {
-                    computerText += " of " + card.suit;
+                    element.appendChild(special);
+
                 }
 
-                computerText += " | ";
+                else {
+
+                    let picture = document.createElement("img");
+
+                    picture.src = card.image;
+
+                    picture.alt = card.value + " of " + card.suit;
+
+                    element.appendChild(picture);
+
+                }
 
             }
-
-            document.getElementById("playerCards").innerText =
-                "Cards: " + playerText;
-
-            document.getElementById("computerCards").innerText =
-                "Cards: " + computerText;
-
-            document.getElementById("playerScore").innerText =
-                "Score: " + getScore(playerHand);
-
-            document.getElementById("computerScore").innerText =
-                "Score: " + getScore(computerHand);
 
         }
 
 
-        // Player chooses to hit
+        // UPDATE THE SCREEN
+
+        function updateScreen() {
+
+            displayCards(
+                playerHand,
+                document.getElementById("playerCards"),
+                false
+            );
+
+            displayCards(
+                computerHand,
+                document.getElementById("computerCards"),
+                !gameOver
+            );
+
+            document.getElementById("playerScore").innerText =
+                "SCORE: " + getScore(playerHand);
+
+            if (gameOver) {
+
+                document.getElementById("computerScore").innerText =
+                    "SCORE: " + getScore(computerHand);
+
+            }
+
+            else {
+
+                // Only show the dealer's first card value
+
+                document.getElementById("computerScore").innerText =
+                    "SCORE: ?";
+
+            }
+
+        }
+
+
+        // PLAYER HITS
+
         function hit() {
 
             if (gameOver) return;
@@ -280,7 +721,7 @@
             if (getScore(playerHand) > 21) {
 
                 document.getElementById("message").innerText =
-                    "You busted! Your score is over 21.";
+                    "YOU BUSTED!";
 
                 endGame();
 
@@ -295,7 +736,8 @@
         }
 
 
-        // Player chooses to stand
+        // PLAYER STANDS
+
         function stand() {
 
             if (gameOver) return;
@@ -306,19 +748,24 @@
             document.getElementById("standButton").disabled = true;
 
             document.getElementById("message").innerText =
-                "The computer is playing...";
+                "THE DEALER IS PLAYING...";
 
             computerTurn();
 
         }
 
 
-        // Computer takes its turn
+        // COMPUTER TURN
+
         function computerTurn() {
 
-            // Computer hits until it reaches at least 17
-            while (getScore(computerHand) < 17 &&
-                   getScore(computerHand) <= 21) {
+            // Dealer hits until reaching at least 17
+
+            while (
+                getScore(computerHand) < 17 &&
+                getScore(computerHand) <= 21 &&
+                deck.length > 0
+            ) {
 
                 drawCard(computerHand);
 
@@ -331,7 +778,8 @@
         }
 
 
-        // Decide who wins
+        // END GAME AND DETERMINE WINNER
+
         function endGame() {
 
             gameOver = true;
@@ -346,42 +794,45 @@
 
             if (playerScore > 21) {
 
-                result = "THE COMPUTER WINS!";
+                result = "COMPUTER WINS!!";
 
             }
 
             else if (computerScore > 21) {
 
-                result = "YOU WIN!";
+                result = "YOU WIN!!";
 
             }
 
             else if (playerScore > computerScore) {
 
-                result = "YOU WIN!";
+                result = "YOU WIN!!";
 
             }
 
             else if (computerScore > playerScore) {
 
-                result = "THE COMPUTER WINS!";
+                result = "COMPUTER WINS!!";
 
             }
 
             else {
 
-                result = "IT'S A TIE!";
+                result = "IT'S A TIE!!";
 
             }
 
+            // Switch to results screen
+
             document.getElementById("game").style.display = "none";
-            document.getElementById("results").style.display = "block";
+
+            document.getElementById("results").style.display = "flex";
 
             document.getElementById("winner").innerText = result;
 
-            document.getElementById("finalScores").innerText =
-                "Your score: " + playerScore +
-                " | Computer score: " + computerScore;
+            document.getElementById("finalScores").innerHTML =
+                "YOUR SCORE: " + playerScore +
+                "<br>COMPUTER: " + computerScore;
 
         }
 
