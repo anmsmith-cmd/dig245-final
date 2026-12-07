@@ -4,316 +4,586 @@
 <head>
     <title>BLACKJACK MULTIPLIED</title>
 
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
 
         /* GENERAL PAGE DESIGN */
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    background-color: #88BF91;
-    font-family: 'Oswald', sans-serif;
-    overflow: hidden;
-}
-
-.screen {
-    background-color: #88BF91;
-    width: 100vw;
-    height: 100vh;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    color: black;
-    text-align: center;
-}
-
-/* HEADINGS */
-
-h1 {
-    font-family: 'Anton', sans-serif;
-    font-size: 48px;
-    line-height: 1.05;
-    margin: 0 0 25px;
-    font-weight: normal;
-}
-
-h2 {
-    font-family: 'Anton', sans-serif;
-    font-size: 23px;
-    margin: 5px;
-    color: #26775C;
-}
-
-p {
-    margin: 8px;
-}
-
-/* BUTTONS */
-
-button {
-    background-color: #E52B3A;
-    color: #FFF1AE;
-    border: none;
-    padding: 7px 25px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    cursor: pointer;
-    text-transform: uppercase;
-    min-width: 130px;
-}
-
-button:hover {
-    background-color: #C91F30;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-
-/* WELCOME SCREEN */
-
-#welcome h1 {
-    font-size: 46px;
-    margin-bottom: 25px;
-}
-
-#welcome p {
-    display: none;
-}
-
-#welcome button {
-    width: 185px;
-    height: 42px;
-    padding: 0;
-}
-
-
-/* HOW TO PLAY */
-
-.how-to-play {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-
-    color: #26775C;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    text-transform: uppercase;
-    text-align: left;
-}
-
-.rules-popup {
-    display: none;
-
-    position: absolute;
-    bottom: 28px;
-    left: 0;
-
-    width: 390px;
-    background-color: #26775C;
-    color: #88BF91;
-
-    padding: 15px;
-    text-align: left;
-    z-index: 10;
-}
-
-.how-to-play:hover .rules-popup,
-.how-to-play:focus-within .rules-popup {
-    display: block;
-}
-
-.rules-popup h3 {
-    color: #FFF1AE;
-    font-size: 20px;
-    text-align: center;
-    margin: 0 0 5px;
-}
-
-.rules-popup ul {
-    margin: 0;
-    padding-left: 25px;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-
-/* GAME SCREEN */
-
-#game {
-    justify-content: flex-start;
-    padding-top: 35px;
-}
-
-#game h1 {
-    font-size: 46px;
-    margin-bottom: 20px;
-}
-
-.hands {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    width: 100%;
-}
-
-.hand {
-    background-color: #AED0B3;
-    border-radius: 16px;
-
-    width: 34%;
-    height: 190px;
-
-    padding: 10px;
-}
-
-.hand h2 {
-    margin: 0 0 8px;
-}
-
-.cards {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    min-height: 105px;
-}
-
-.cards img {
-    width: 48px;
-    height: auto;
-}
-
-/* MULTIPLIER CARDS */
-
-.multiplier-card {
-    width: 48px;
-    height: 68px;
-
-    background-color: #26775C;
-    color: #FFF1AE;
-
-    border: 2px solid white;
-    border-radius: 4px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    font-family: 'Anton', sans-serif;
-    font-size: 20px;
-}
-
-/* SCORES */
-
-.score {
-    color: #26775C;
-    font-size: 15px;
-    font-weight: 700;
-    margin-top: 5px;
-}
-
-#message {
-    color: #26775C;
-    font-size: 17px;
-    font-weight: 700;
-    margin: 15px 0 5px;
-}
-
-/* HIT AND STAND */
-
-.game-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 110px;
-    margin-top: 5px;
-}
-
-.game-buttons button {
-    width: 80px;
-    min-width: 80px;
-    height: 35px;
-    padding: 0;
-    font-size: 20px;
-}
-
-
-/* GAME DECORATIONS */
-
-.game-decoration {
-    position: absolute;
-    bottom: 35px;
-    font-size: 40px;
-    pointer-events: none;
-}
-
-.left-decoration {
-    left: 30px;
-}
-
-.right-decoration {
-    right: 30px;
-}
-
-
-/* RESULTS SCREEN */
-
-#results h1 {
-    font-size: 48px;
-    margin-bottom: 10px;
-}
-
-#finalScores {
-    color: #26775C;
-    font-size: 15px;
-    font-weight: 700;
-    text-transform: uppercase;
-    line-height: 1.5;
-    margin-bottom: 20px;
-}
-
-#results button {
-    width: 185px;
-    height: 42px;
-    padding: 0;
-}
-
-
-
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background-color: #88BF91;
+            font-family: 'Oswald', sans-serif;
+            overflow: hidden;
+        }
+
+        .screen {
+            background-color: #88BF91;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            color: black;
+            text-align: center;
+        }
+
+
+        /* HEADINGS */
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(3.5rem, 7vw, 7.5rem);
+            line-height: 1.05;
+            margin: 0 0 4vh;
+            font-weight: normal;
+        }
+
+        h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2rem, 3.5vw, 4rem);
+            margin: 5px;
+            color: #26775C;
+        }
+
+        p {
+            margin: 10px;
+        }
+
+
+        /* BUTTONS */
+
+        button {
+            background-color: #E52B3A;
+            color: #FFF1AE;
+            border: none;
+            padding: 12px 35px;
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.8rem, 2.8vw, 3.2rem);
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #C91F30;
+            transform: scale(1.04);
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+
+        /* WELCOME SCREEN */
+
+        #welcome h1 {
+            font-size: clamp(4rem, 8vw, 8.5rem);
+            margin-bottom: 5vh;
+        }
+
+        #welcome button {
+            width: clamp(220px, 23vw, 340px);
+            height: clamp(65px, 9vh, 95px);
+            padding: 0;
+        }
+
+
+        /* HOW TO PLAY */
+
+        .how-to-play {
+            position: absolute;
+            bottom: 3vh;
+            left: 3vw;
+            color: #26775C;
+            font-weight: 700;
+            font-size: clamp(1.2rem, 1.8vw, 2rem);
+            cursor: pointer;
+            text-transform: uppercase;
+            text-align: left;
+        }
+
+        .rules-popup {
+            display: none;
+            position: absolute;
+            bottom: 35px;
+            left: 0;
+            width: clamp(300px, 35vw, 500px);
+            background-color: #26775C;
+            color: #88BF91;
+            padding: 20px;
+            text-align: left;
+            z-index: 10;
+        }
+
+        .how-to-play:hover .rules-popup,
+        .how-to-play:focus-within .rules-popup {
+            display: block;
+        }
+
+        .rules-popup h3 {
+            color: #FFF1AE;
+            font-size: clamp(1.4rem, 2vw, 2rem);
+            text-align: center;
+            margin: 0 0 10px;
+        }
+
+        .rules-popup ul {
+            margin: 0;
+            padding-left: 25px;
+            font-size: clamp(1rem, 1.3vw, 1.4rem);
+            line-height: 1.5;
+        }
+
+
+        /* GAME SCREEN */
+
+        #game {
+            justify-content: flex-start;
+            padding-top: 5vh;
+        }
+
+        #game h1 {
+            font-size: clamp(3.5rem, 6.5vw, 7rem);
+            margin-bottom: 5vh;
+        }
+
+
+        /* HAND PANELS */
+
+        .hands {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5vw;
+            width: 100%;
+        }
+
+        .hand {
+            background-color: #AED0B3;
+            border-radius: 35px;
+            width: 34vw;
+            max-width: 650px;
+            min-width: 280px;
+            height: 42vh;
+            min-height: 260px;
+            max-height: 500px;
+            padding: 3vh 2vw;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hand h2 {
+            margin: 0 0 2vh;
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
+        }
+
+
+        /* CARDS */
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2vw;
+            width: 100%;
+            min-height: 15vh;
+        }
+
+        .cards img {
+            width: clamp(65px, 6.2vw, 105px);
+            height: auto;
+        }
+
+        /* New card dealing animation */
+
+        .cards img,
+        .multiplier-card {
+            animation: dealCard 0.45s ease-out;
+        }
+
+        @keyframes dealCard {
+
+            0% {
+                opacity: 0;
+                transform: translateY(-35px) rotate(-12deg) scale(0.7);
+            }
+
+            70% {
+                transform: translateY(5px) rotate(3deg) scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotate(0) scale(1);
+            }
+
+        }
+
+
+        /* CARD BACK FLIP */
+
+        .cards img {
+            border-radius: 5px;
+        }
+
+
+        /* MULTIPLIER CARDS */
+
+        .multiplier-card {
+            width: clamp(65px, 6.2vw, 105px);
+            height: clamp(95px, 9vw, 145px);
+            background-color: #26775C;
+            color: #FFF1AE;
+            border: 3px solid white;
+            border-radius: 6px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(1.8rem, 2.5vw, 3rem);
+        }
+
+
+        /* SCORES */
+
+        .score {
+            color: #26775C;
+            font-size: clamp(1.3rem, 1.8vw, 2rem);
+            font-weight: 700;
+            margin-top: 2vh;
+        }
+
+
+        /* GAME MESSAGES */
+
+        #message {
+            color: #26775C;
+            font-size: clamp(1.4rem, 2vw, 2.2rem);
+            font-weight: 700;
+            margin: 2vh 0 1vh;
+            min-height: 1.5em;
+        }
+
+        /* Message pulsing animation */
+
+        .thinking {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+
+        /* SHUFFLING ANIMATION */
+
+        .shuffle-area {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .shuffle-area.active {
+            display: flex;
+        }
+
+        .shuffle-cards {
+            display: flex;
+            gap: 12px;
+        }
+
+        .shuffle-cards span {
+            display: inline-block;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            animation: shuffle 0.7s infinite alternate ease-in-out;
+        }
+
+        .shuffle-cards span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .shuffle-cards span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes shuffle {
+
+            from {
+                transform: translateY(0) rotate(-15deg);
+            }
+
+            to {
+                transform: translateY(-20px) rotate(15deg);
+            }
+
+        }
+
+
+        /* GAME BUTTONS */
+
+        .game-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5vh;
+            margin-top: 1vh;
+        }
+
+        .game-buttons button {
+            width: clamp(160px, 16vw, 280px);
+            min-width: 0;
+            height: clamp(60px, 9.5vh, 100px);
+            padding: 0;
+            font-size: clamp(2rem, 3vw, 3.5rem);
+        }
+
+
+        /* HOME BUTTON */
+
+        .home-button {
+            position: absolute;
+            bottom: 3vh;
+            right: 4vw;
+            background: transparent;
+            color: #26775C;
+            border: none;
+            width: auto;
+            min-width: 0;
+            height: auto;
+            padding: 0;
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+        }
+
+        .home-button:hover {
+            background: transparent;
+            color: #E52B3A;
+        }
+
+
+        /* RESULTS SCREEN */
+
+        #results h1 {
+            font-size: clamp(4rem, 8vw, 8rem);
+            margin-bottom: 3vh;
+        }
+
+        #finalScores {
+            color: #26775C;
+            font-size: clamp(2rem, 3vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.6;
+            margin-bottom: 5vh;
+        }
+
+        #results button:not(.home-button) {
+            width: clamp(220px, 23vw, 340px);
+            height: clamp(65px, 9vh, 95px);
+            padding: 0;
+        }
+
+
+        /* SMALLER SCREENS */
+
+        @media (max-height: 700px) {
+
+            #game {
+                padding-top: 2vh;
+            }
+
+            #game h1 {
+                margin-bottom: 2vh;
+            }
+
+            .hand {
+                height: 38vh;
+                min-height: 210px;
+                padding-top: 2vh;
+            }
+
+            .hand h2 {
+                margin-bottom: 1vh;
+            }
+
+            .cards {
+                min-height: 12vh;
+            }
+
+            .cards img {
+                width: clamp(55px, 5vw, 80px);
+            }
+
+            .multiplier-card {
+                width: clamp(55px, 5vw, 80px);
+                height: clamp(80px, 8vw, 115px);
+            }
+
+            .game-buttons {
+                gap: 1.5vh;
+                margin-top: 0;
+            }
+
+            .game-buttons button {
+                height: 8vh;
+            }
+
+            #message {
+                margin: 1vh 0;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            body {
+                overflow-y: auto;
+            }
+
+            .screen {
+                min-height: 100vh;
+                height: auto;
+                position: absolute;
+                padding: 30px 15px;
+            }
+
+            #game {
+                min-height: 100vh;
+                padding-top: 35px;
+            }
+
+            #game h1 {
+                font-size: 10vw;
+                margin-bottom: 30px;
+            }
+
+            .hands {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hand {
+                width: 90%;
+                max-width: 450px;
+                min-width: 0;
+                height: 230px;
+                min-height: 0;
+                padding: 15px;
+            }
+
+            .hand h2 {
+                font-size: 2.3rem;
+            }
+
+            .cards img {
+                width: 60px;
+            }
+
+            .multiplier-card {
+                width: 60px;
+                height: 85px;
+            }
+
+            .score {
+                font-size: 1.2rem;
+            }
+
+            #message {
+                font-size: 1.3rem;
+            }
+
+            .game-buttons {
+                flex-direction: row;
+                gap: 15px;
+                margin-top: 10px;
+            }
+
+            .game-buttons button {
+                width: 130px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+
+            .home-button {
+                position: fixed;
+                bottom: 15px;
+                right: 20px;
+                font-size: 1.4rem;
+            }
+
+            .how-to-play {
+                position: fixed;
+                bottom: 15px;
+                left: 15px;
+            }
+
+            .rules-popup {
+                width: 85vw;
+            }
+
+        }
 
     </style>
+
 </head>
+
 
 <body>
 
-    <!-- WELCOME SCREEN -->
+
+    <!-- HOMEPAGE -->
 
     <div id="welcome" class="screen">
 
-        <h1>BLACKJACK<br>MULTIPLIED</h1>
+        <h1>
+            BLACKJACK<br>
+            MULTIPLIED
+        </h1>
 
-        <button onclick="startGame()">START GAME</button>
+        <button onclick="startGame()">
+            START GAME
+        </button>
 
         <div class="how-to-play" tabindex="0">
 
@@ -340,11 +610,13 @@ button:disabled {
     </div>
 
 
+
     <!-- GAME SCREEN -->
 
     <div id="game" class="screen" style="display:none;">
 
         <h1>BLACKJACK MULTIPLIED</h1>
+
 
         <div class="hands">
 
@@ -356,7 +628,7 @@ button:disabled {
 
                 <div class="cards" id="computerCards"></div>
 
-                <p class="score" id="computerScore">Score: ?</p>
+                <p class="score" id="computerScore">SCORE: ?</p>
 
             </div>
 
@@ -369,31 +641,52 @@ button:disabled {
 
                 <div class="cards" id="playerCards"></div>
 
-                <p class="score" id="playerScore">Score: 0</p>
+                <p class="score" id="playerScore">SCORE: 0</p>
 
             </div>
 
         </div>
 
-        <p id="message">Your turn!</p>
+
+        <p id="message">WELCOME TO BLACKJACK!</p>
+
+
+        <!-- SHUFFLING ANIMATION -->
+
+        <div class="shuffle-area" id="shuffleArea">
+
+            <div class="shuffle-cards">
+                <span>🂠</span>
+                <span>🂠</span>
+                <span>🂠</span>
+            </div>
+
+            <p>SHUFFLING CARDS...</p>
+
+        </div>
+
+
+        <!-- GAME BUTTONS -->
 
         <div class="game-buttons">
 
-            <button id="hitButton" onclick="hit()">HIT</button>
+            <button id="hitButton" onclick="hit()">
+                HIT
+            </button>
 
-            <button id="standButton" onclick="stand()">STAND</button>
+            <button id="standButton" onclick="stand()">
+                STAND
+            </button>
 
         </div>
 
-        <div class="game-decoration left-decoration">
-            🎲 🃏
-        </div>
 
-        <div class="game-decoration right-decoration">
-            🃏 🎲
-        </div>
+        <button class="home-button" onclick="goHome()">
+            HOME
+        </button>
 
     </div>
+
 
 
     <!-- RESULTS SCREEN -->
@@ -404,7 +697,13 @@ button:disabled {
 
         <p id="finalScores"></p>
 
-        <button onclick="startGame()">PLAY AGAIN</button>
+        <button onclick="startGame()">
+            PLAY AGAIN
+        </button>
+
+        <button class="home-button" onclick="goHome()">
+            HOME
+        </button>
 
     </div>
 
@@ -412,38 +711,131 @@ button:disabled {
 
     <script>
 
+
         // GAME VARIABLES
 
         let deck = [];
+
         let playerHand = [];
+
         let computerHand = [];
 
         let gameOver = false;
+
         let playerTurn = true;
+
         let deckId = "";
 
+        // Prevents players from clicking too quickly
 
-        // CREATE DECK USING THE API
+        let busy = false;
+
+        // Identifies the current game.
+        // Prevents old animations from continuing after HOME.
+
+        let gameSession = 0;
+
+
+
+        // WAIT FUNCTION
+
+        function wait(milliseconds) {
+
+            return new Promise(function(resolve) {
+
+                setTimeout(resolve, milliseconds);
+
+            });
+
+        }
+
+
+
+        // UPDATE GAME MESSAGE
+
+        function showMessage(message, thinking = false) {
+
+            let messageElement = document.getElementById("message");
+
+            messageElement.innerText = message;
+
+            if (thinking) {
+
+                messageElement.classList.add("thinking");
+
+            }
+
+            else {
+
+                messageElement.classList.remove("thinking");
+
+            }
+
+        }
+
+
+
+        // RETURN HOME
+
+        function goHome() {
+
+            gameSession++;
+
+            busy = false;
+
+            gameOver = true;
+
+            playerTurn = false;
+
+            deck = [];
+
+            playerHand = [];
+
+            computerHand = [];
+
+
+            document.getElementById("game").style.display = "none";
+
+            document.getElementById("results").style.display = "none";
+
+            document.getElementById("welcome").style.display = "flex";
+
+
+            document.getElementById("shuffleArea").classList.remove("active");
+
+            showMessage("WELCOME TO BLACKJACK!");
+
+        }
+
+
+
+        // CREATE DECK USING API
 
         async function createDeck() {
-
-            // Get a new shuffled deck from the API
 
             let response = await fetch(
                 "https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1"
             );
 
+            if (!response.ok) {
+                throw new Error("Could not create deck");
+            }
+
             let data = await response.json();
 
             deckId = data.deck_id;
 
-            // Draw all 52 cards from the API
 
             let cardResponse = await fetch(
                 "https://deckofcardsapi.com/api/deck/" + deckId + "/draw/?count=52"
             );
 
+            if (!cardResponse.ok) {
+                throw new Error("Could not draw cards");
+            }
+
             let cardData = await cardResponse.json();
+
 
             deck = cardData.cards.map(function(card) {
 
@@ -457,7 +849,8 @@ button:disabled {
             });
 
 
-            // Add special multiplier cards
+
+            // ADD MULTIPLIER CARDS
 
             deck.push({
                 value: "2x",
@@ -475,57 +868,154 @@ button:disabled {
             });
 
 
-            // Shuffle everything together
 
-            deck.sort(function() {
-                return Math.random() - 0.5;
-            });
+            // SHUFFLE THE ENTIRE DECK
+
+            for (let i = deck.length - 1; i > 0; i--) {
+
+                let j = Math.floor(Math.random() * (i + 1));
+
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+
+            }
 
         }
 
 
-        // START OR RESTART GAME
+
+        // START GAME
 
         async function startGame() {
 
+            let currentSession = ++gameSession;
+
+            busy = true;
+
+            gameOver = false;
+
+            playerTurn = true;
+
+            playerHand = [];
+
+            computerHand = [];
+
+            deck = [];
+
+
             document.getElementById("welcome").style.display = "none";
+
             document.getElementById("results").style.display = "none";
+
             document.getElementById("game").style.display = "flex";
 
-            document.getElementById("message").innerText = "Shuffling cards...";
+
+            document.getElementById("computerCards").innerHTML = "";
+
+            document.getElementById("playerCards").innerHTML = "";
+
+
+            document.getElementById("playerScore").innerText = "SCORE: 0";
+
+            document.getElementById("computerScore").innerText = "SCORE: ?";
+
 
             document.getElementById("hitButton").disabled = true;
+
             document.getElementById("standButton").disabled = true;
+
+
+            document.getElementById("shuffleArea").classList.add("active");
+
+
+            showMessage("GETTING THE TABLE READY...", true);
+
+
 
             try {
 
+                // LOAD AND SHUFFLE CARDS
+
                 await createDeck();
 
-                playerHand = [];
-                computerHand = [];
+                if (currentSession !== gameSession) return;
 
-                gameOver = false;
-                playerTurn = true;
 
-                // Deal two cards to each hand
+                showMessage("SHUFFLING THE DECK...", true);
+
+                await wait(1800);
+
+                if (currentSession !== gameSession) return;
+
+
+                document.getElementById("shuffleArea").classList.remove("active");
+
+
+                // DEALING BEGINS
+
+                showMessage("DEALING CARDS...", true);
+
+                await wait(400);
+
+
+                // First player card
 
                 drawCard(playerHand);
-                drawCard(computerHand);
-
-                drawCard(playerHand);
-                drawCard(computerHand);
-
-                document.getElementById("hitButton").disabled = false;
-                document.getElementById("standButton").disabled = false;
-
-                document.getElementById("message").innerText = "Your turn!";
 
                 updateScreen();
 
-                // Check for an initial bust or 21
+                await wait(650);
 
-                if (getScore(playerHand) >= 21 ||
-                    getScore(computerHand) >= 21) {
+                if (currentSession !== gameSession) return;
+
+
+                // First dealer card
+
+                drawCard(computerHand);
+
+                updateScreen();
+
+                await wait(650);
+
+                if (currentSession !== gameSession) return;
+
+
+                // Second player card
+
+                drawCard(playerHand);
+
+                updateScreen();
+
+                await wait(650);
+
+                if (currentSession !== gameSession) return;
+
+
+                // Second dealer card
+
+                drawCard(computerHand);
+
+                updateScreen();
+
+                await wait(650);
+
+                if (currentSession !== gameSession) return;
+
+
+                showMessage("YOUR TURN! HIT OR STAND.");
+
+                busy = false;
+
+                document.getElementById("hitButton").disabled = false;
+
+                document.getElementById("standButton").disabled = false;
+
+
+                // Check initial blackjack or bust
+
+                if (
+                    getScore(playerHand) >= 21 ||
+                    getScore(computerHand) >= 21
+                ) {
 
                     stand();
 
@@ -533,16 +1023,23 @@ button:disabled {
 
             }
 
+
             catch(error) {
 
-                document.getElementById("message").innerText =
-                    "Could not load cards. Please try again.";
+                if (currentSession !== gameSession) return;
+
+                showMessage("COULD NOT LOAD CARDS. PLEASE TRY AGAIN.");
+
+                document.getElementById("shuffleArea").classList.remove("active");
 
                 console.log(error);
+
+                busy = false;
 
             }
 
         }
+
 
 
         // DRAW A CARD
@@ -560,13 +1057,17 @@ button:disabled {
         }
 
 
+
         // CALCULATE SCORE
 
         function getScore(hand) {
 
             let total = 0;
+
             let multiplier = 1;
+
             let aces = 0;
+
 
             for (let card of hand) {
 
@@ -579,6 +1080,7 @@ button:disabled {
                 else if (card.value === "ACE") {
 
                     total += 11;
+
                     aces++;
 
                 }
@@ -601,14 +1103,17 @@ button:disabled {
 
             }
 
-            // Change Aces from 11 to 1 if needed
+
+            // Adjust aces if the score is too high
 
             while (total > 21 && aces > 0) {
 
                 total -= 10;
+
                 aces--;
 
             }
+
 
             // Apply multiplier
 
@@ -619,17 +1124,20 @@ button:disabled {
         }
 
 
+
         // DISPLAY CARDS
 
         function displayCards(hand, element, hideSecondCard) {
 
             element.innerHTML = "";
 
+
             for (let i = 0; i < hand.length; i++) {
 
                 let card = hand[i];
 
-                // Hide dealer's second card during player's turn
+
+                // HIDE DEALER'S SECOND CARD
 
                 if (hideSecondCard && i === 1) {
 
@@ -637,9 +1145,14 @@ button:disabled {
 
                     back.src = "https://deckofcardsapi.com/static/img/back.png";
 
+                    back.alt = "Face-down card";
+
                     element.appendChild(back);
 
                 }
+
+
+                // MULTIPLIER CARDS
 
                 else if (card.type === "multiplier") {
 
@@ -652,6 +1165,9 @@ button:disabled {
                     element.appendChild(special);
 
                 }
+
+
+                // REGULAR CARDS
 
                 else {
 
@@ -670,7 +1186,8 @@ button:disabled {
         }
 
 
-        // UPDATE THE SCREEN
+
+        // UPDATE SCREEN
 
         function updateScreen() {
 
@@ -680,14 +1197,17 @@ button:disabled {
                 false
             );
 
+
             displayCards(
                 computerHand,
                 document.getElementById("computerCards"),
                 !gameOver
             );
 
+
             document.getElementById("playerScore").innerText =
                 "SCORE: " + getScore(playerHand);
+
 
             if (gameOver) {
 
@@ -698,8 +1218,6 @@ button:disabled {
 
             else {
 
-                // Only show the dealer's first card value
-
                 document.getElementById("computerScore").innerText =
                     "SCORE: ?";
 
@@ -708,74 +1226,230 @@ button:disabled {
         }
 
 
+
         // PLAYER HITS
 
-        function hit() {
+        async function hit() {
 
-            if (gameOver) return;
+            if (gameOver || busy || !playerTurn) return;
+
+            busy = true;
+
+
+            document.getElementById("hitButton").disabled = true;
+
+            document.getElementById("standButton").disabled = true;
+
+
+            showMessage("DEALING YOUR CARD...", true);
+
+
+            let currentSession = gameSession;
+
+
+            await wait(350);
+
+            if (currentSession !== gameSession) return;
+
 
             drawCard(playerHand);
 
             updateScreen();
 
-            if (getScore(playerHand) > 21) {
 
-                document.getElementById("message").innerText =
-                    "YOU BUSTED!";
+            await wait(500);
+
+            if (currentSession !== gameSession) return;
+
+
+            let score = getScore(playerHand);
+
+
+            if (score > 21) {
+
+                showMessage("YOU BUSTED!");
+
+
+                await wait(1000);
+
+                if (currentSession !== gameSession) return;
+
 
                 endGame();
 
             }
 
-            else if (getScore(playerHand) === 21) {
+
+            else if (score === 21) {
+
+                showMessage("YOU HIT 21!");
+
+
+                await wait(800);
+
+                if (currentSession !== gameSession) return;
+
+
+                busy = false;
 
                 stand();
 
             }
 
+
+            else {
+
+                showMessage("YOUR TURN! HIT OR STAND.");
+
+                busy = false;
+
+                document.getElementById("hitButton").disabled = false;
+
+                document.getElementById("standButton").disabled = false;
+
+            }
+
         }
+
 
 
         // PLAYER STANDS
 
-        function stand() {
+        async function stand() {
 
-            if (gameOver) return;
+            if (gameOver || busy || !playerTurn) return;
+
+            busy = true;
 
             playerTurn = false;
 
+
             document.getElementById("hitButton").disabled = true;
+
             document.getElementById("standButton").disabled = true;
 
-            document.getElementById("message").innerText =
-                "THE DEALER IS PLAYING...";
 
-            computerTurn();
+            let currentSession = gameSession;
+
+
+            // PAUSE BEFORE DEALER PLAYS
+
+            showMessage("YOU STAND! LET'S SEE WHAT THE DEALER HAS...", true);
+
+
+            await wait(1200);
+
+            if (currentSession !== gameSession) return;
+
+
+            // REVEAL DEALER'S HIDDEN CARD
+
+            gameOver = false;
+
+            displayCards(
+                computerHand,
+                document.getElementById("computerCards"),
+                false
+            );
+
+
+            document.getElementById("computerScore").innerText =
+                "SCORE: " + getScore(computerHand);
+
+
+            showMessage("DEALER REVEALS THEIR CARDS!", true);
+
+
+            await wait(1500);
+
+            if (currentSession !== gameSession) return;
+
+
+            // START DEALER TURN
+
+            await computerTurn(currentSession);
 
         }
 
 
-        // COMPUTER TURN
 
-        function computerTurn() {
+        // COMPUTER / DEALER TURN
 
-            // Dealer hits until reaching at least 17
+        async function computerTurn(currentSession) {
 
-            while (
-                getScore(computerHand) < 17 &&
-                getScore(computerHand) <= 21 &&
-                deck.length > 0
-            ) {
+            let computerScore = getScore(computerHand);
+
+
+            showMessage("DEALER'S TURN...", true);
+
+            await wait(1000);
+
+            if (currentSession !== gameSession) return;
+
+
+
+            // DEALER DRAWS UNTIL REACHING 17
+
+            while (computerScore < 17 && computerScore <= 21 && deck.length > 0) {
+
+                showMessage("DEALER DRAWS A CARD...", true);
+
+
+                await wait(1000);
+
+                if (currentSession !== gameSession) return;
+
 
                 drawCard(computerHand);
 
+
+                displayCards(
+                    computerHand,
+                    document.getElementById("computerCards"),
+                    false
+                );
+
+
+                computerScore = getScore(computerHand);
+
+
+                document.getElementById("computerScore").innerText =
+                    "SCORE: " + computerScore;
+
+
+                await wait(1100);
+
+                if (currentSession !== gameSession) return;
+
+
+                if (computerScore > 21) {
+
+                    showMessage("DEALER BUSTS!", true);
+
+                    await wait(1000);
+
+                    break;
+
+                }
+
             }
 
-            updateScreen();
+
+
+            // DEALER FINISHES
+
+            showMessage("DEALER FINISHED! COUNTING SCORES...", true);
+
+
+            await wait(1500);
+
+            if (currentSession !== gameSession) return;
+
 
             endGame();
 
         }
+
 
 
         // END GAME AND DETERMINE WINNER
@@ -784,13 +1458,26 @@ button:disabled {
 
             gameOver = true;
 
+            busy = true;
+
+
             document.getElementById("hitButton").disabled = true;
+
             document.getElementById("standButton").disabled = true;
 
+
             let playerScore = getScore(playerHand);
+
             let computerScore = getScore(computerHand);
 
+
+            // Reveal all cards and final scores
+
+            updateScreen();
+
+
             let result = "";
+
 
             if (playerScore > 21) {
 
@@ -822,19 +1509,34 @@ button:disabled {
 
             }
 
-            // Switch to results screen
 
-            document.getElementById("game").style.display = "none";
 
-            document.getElementById("results").style.display = "flex";
+            // SHOW RESULTS AFTER A SHORT PAUSE
 
-            document.getElementById("winner").innerText = result;
+            showMessage("GAME OVER!", true);
 
-            document.getElementById("finalScores").innerHTML =
-                "YOUR SCORE: " + playerScore +
-                "<br>COMPUTER: " + computerScore;
+
+            setTimeout(function() {
+
+                document.getElementById("game").style.display = "none";
+
+                document.getElementById("results").style.display = "flex";
+
+
+                document.getElementById("winner").innerText = result;
+
+
+                document.getElementById("finalScores").innerHTML =
+
+                    "YOUR SCORE: " + playerScore +
+
+                    "<br>COMPUTER: " + computerScore;
+
+
+            }, 1000);
 
         }
+
 
     </script>
 
