@@ -32,16 +32,13 @@
             width: 100%;
             height: 100vh;
             height: 100svh;
-
             position: absolute;
             top: 0;
             left: 0;
-
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-
             color: black;
             text-align: center;
         }
@@ -193,7 +190,6 @@
             min-height: 260px;
             max-height: 500px;
             padding: 3vh 2vw;
-
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -220,9 +216,12 @@
         .cards img {
             width: clamp(65px, 6.2vw, 105px);
             height: auto;
+            border-radius: 5px;
         }
 
-        /* New card dealing animation */
+        /* AI-Assisted: GPT-6
+           Added a card-dealing animation to make newly displayed cards feel more realistic.
+           Date: 2026-12-10 */
 
         .cards img,
         .multiplier-card {
@@ -230,7 +229,6 @@
         }
 
         @keyframes dealCard {
-
             0% {
                 opacity: 0;
                 transform: translateY(-35px) rotate(-12deg) scale(0.7);
@@ -244,14 +242,6 @@
                 opacity: 1;
                 transform: translateY(0) rotate(0) scale(1);
             }
-
-        }
-
-
-        /* CARD BACK FLIP */
-
-        .cards img {
-            border-radius: 5px;
         }
 
 
@@ -264,11 +254,9 @@
             color: #FFF1AE;
             border: 3px solid white;
             border-radius: 6px;
-
             display: flex;
             justify-content: center;
             align-items: center;
-
             font-family: 'Anton', sans-serif;
             font-size: clamp(1.8rem, 2.5vw, 3rem);
         }
@@ -293,8 +281,6 @@
             margin: 2vh 0 1vh;
             min-height: 1.5em;
         }
-
-        /* Message pulsing animation */
 
         .thinking {
             animation: pulse 1s infinite;
@@ -346,7 +332,6 @@
         }
 
         @keyframes shuffle {
-
             from {
                 transform: translateY(0) rotate(-15deg);
             }
@@ -354,7 +339,6 @@
             to {
                 transform: translateY(-20px) rotate(15deg);
             }
-
         }
 
 
@@ -471,7 +455,6 @@
             #message {
                 margin: 1vh 0;
             }
-
         }
 
 
@@ -561,7 +544,6 @@
             .rules-popup {
                 width: 85vw;
             }
-
         }
 
     </style>
@@ -610,13 +592,11 @@
     </div>
 
 
-
     <!-- GAME SCREEN -->
 
     <div id="game" class="screen" style="display:none;">
 
         <h1>BLACKJACK MULTIPLIED</h1>
-
 
         <div class="hands">
 
@@ -670,11 +650,11 @@
 
         <div class="game-buttons">
 
-            <button id="hitButton" onclick="hit()">
+            <button id="hitButton" onclick="hit()" disabled>
                 HIT
             </button>
 
-            <button id="standButton" onclick="stand()">
+            <button id="standButton" onclick="stand()" disabled>
                 STAND
             </button>
 
@@ -686,7 +666,6 @@
         </button>
 
     </div>
-
 
 
     <!-- RESULTS SCREEN -->
@@ -708,11 +687,13 @@
     </div>
 
 
-
     <script>
 
 
-        // GAME VARIABLES
+        // [AI-Assisted: GPT-6]
+        // Fixed game variables and added a session tracker to prevent
+        // previous games from interfering with new games.
+        // Date: 2026-12-24
 
         let deck = [];
 
@@ -722,22 +703,19 @@
 
         let gameOver = false;
 
-        let playerTurn = true;
+        let playerTurn = false;
 
         let deckId = "";
 
-        // Prevents players from clicking too quickly
-
         let busy = false;
-
-        // Identifies the current game.
-        // Prevents old animations from continuing after HOME.
 
         let gameSession = 0;
 
 
 
-        // WAIT FUNCTION
+        // [AI-Generated: GPT-6]
+        // Created a wait function to control card dealing and game animations.
+        // Date: 2026-12-10
 
         function wait(milliseconds) {
 
@@ -751,7 +729,44 @@
 
 
 
-        // UPDATE GAME MESSAGE
+        // [AI-Generated: GPT-6]
+        // Created a session check to prevent old game actions from continuing
+        // after restarting or leaving a game.
+        // Date: 2026-12-24
+
+        function isCurrentGame(session) {
+
+            return session === gameSession;
+
+        }
+
+
+
+        // [AI-Generated: GPT-6]
+        // Created a button control function to ensure HIT and STAND are
+        // only available when it is actually the player's turn.
+        // Date: 2026-12-14
+
+        function setButtons(enabled) {
+
+            let canPlay =
+                enabled &&
+                !gameOver &&
+                playerTurn &&
+                !busy;
+
+            document.getElementById("hitButton").disabled = !canPlay;
+
+            document.getElementById("standButton").disabled = !canPlay;
+
+        }
+
+
+
+        // [AI-Assisted: GPT-6]
+        // Improved the message function to display game updates and
+        // control the thinking animation.
+        // Date: 2026-12-14
 
         function showMessage(message, thinking = false) {
 
@@ -775,7 +790,10 @@
 
 
 
-        // RETURN HOME
+        // [AI-Assisted: GPT-6]
+        // Fixed the HOME button so that leaving a game cancels previous
+        // animations and prevents old game actions from continuing.
+        // Date: 2026-12-14
 
         function goHome() {
 
@@ -793,15 +811,15 @@
 
             computerHand = [];
 
-
             document.getElementById("game").style.display = "none";
 
             document.getElementById("results").style.display = "none";
 
             document.getElementById("welcome").style.display = "flex";
 
-
             document.getElementById("shuffleArea").classList.remove("active");
+
+            setButtons(false);
 
             showMessage("WELCOME TO BLACKJACK!");
 
@@ -809,7 +827,10 @@
 
 
 
-        // CREATE DECK USING API
+        // [AI-Assisted: GPT-6]
+        // Improved the Deck of Cards API function and added error checks
+        // to make sure the game receives all 52 regular playing cards.
+        // Date: 2026-12-26
 
         async function createDeck() {
 
@@ -818,10 +839,18 @@
             );
 
             if (!response.ok) {
+
                 throw new Error("Could not create deck");
+
             }
 
             let data = await response.json();
+
+            if (!data.success || !data.deck_id) {
+
+                throw new Error("Invalid deck response");
+
+            }
 
             deckId = data.deck_id;
 
@@ -831,42 +860,62 @@
             );
 
             if (!cardResponse.ok) {
+
                 throw new Error("Could not draw cards");
+
             }
 
             let cardData = await cardResponse.json();
+
+            if (!cardData.success || !cardData.cards || cardData.cards.length !== 52) {
+
+                throw new Error("Incomplete deck");
+
+            }
 
 
             deck = cardData.cards.map(function(card) {
 
                 return {
+
                     value: card.value,
+
                     suit: card.suit,
+
                     image: card.image,
+
                     type: "regular"
+
                 };
 
             });
 
 
-
             // ADD MULTIPLIER CARDS
 
             deck.push({
+
                 value: "2x",
+
                 type: "multiplier"
+
             });
 
             deck.push({
+
                 value: "2x",
+
                 type: "multiplier"
+
             });
 
             deck.push({
+
                 value: "3x",
-                type: "multiplier"
-            });
 
+                type: "multiplier"
+
+            });
 
 
             // SHUFFLE THE ENTIRE DECK
@@ -883,7 +932,11 @@
 
 
 
-        // START GAME
+        // [AI-Assisted: GPT-6]
+        // Debugged the original startGame function. Removed the automatic
+        // stand condition that prevented the player from choosing HIT or STAND.
+        // Added checks to make sure the player gets control after dealing.
+        // Date: 2026-12-20
 
         async function startGame() {
 
@@ -893,7 +946,7 @@
 
             gameOver = false;
 
-            playerTurn = true;
+            playerTurn = false;
 
             playerHand = [];
 
@@ -919,9 +972,7 @@
             document.getElementById("computerScore").innerText = "SCORE: ?";
 
 
-            document.getElementById("hitButton").disabled = true;
-
-            document.getElementById("standButton").disabled = true;
+            setButtons(false);
 
 
             document.getElementById("shuffleArea").classList.add("active");
@@ -930,21 +981,18 @@
             showMessage("GETTING THE TABLE READY...", true);
 
 
-
             try {
-
-                // LOAD AND SHUFFLE CARDS
 
                 await createDeck();
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
                 showMessage("SHUFFLING THE DECK...", true);
 
                 await wait(1800);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
                 document.getElementById("shuffleArea").classList.remove("active");
@@ -956,30 +1004,10 @@
 
                 await wait(400);
 
-
-                // First player card
-
-                drawCard(playerHand);
-
-                updateScreen();
-
-                await wait(650);
-
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
-                // First dealer card
-
-                drawCard(computerHand);
-
-                updateScreen();
-
-                await wait(650);
-
-                if (currentSession !== gameSession) return;
-
-
-                // Second player card
+                // FIRST PLAYER CARD
 
                 drawCard(playerHand);
 
@@ -987,10 +1015,10 @@
 
                 await wait(650);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
-                // Second dealer card
+                // FIRST DEALER CARD
 
                 drawCard(computerHand);
 
@@ -998,26 +1026,54 @@
 
                 await wait(650);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
-                showMessage("YOUR TURN! HIT OR STAND.");
+                // SECOND PLAYER CARD
+
+                drawCard(playerHand);
+
+                updateScreen();
+
+                await wait(650);
+
+                if (!isCurrentGame(currentSession)) return;
+
+
+                // SECOND DEALER CARD
+
+                drawCard(computerHand);
+
+                updateScreen();
+
+                await wait(650);
+
+                if (!isCurrentGame(currentSession)) return;
+
+
+                // GIVE CONTROL TO THE PLAYER
+
+                playerTurn = true;
 
                 busy = false;
 
-                document.getElementById("hitButton").disabled = false;
+                showMessage("YOUR TURN! HIT OR STAND.");
 
-                document.getElementById("standButton").disabled = false;
+                setButtons(true);
 
 
-                // Check initial blackjack or bust
+                // AUTOMATICALLY STAND ONLY IF THE PLAYER
+                // HAS ALREADY REACHED 21.
 
-                if (
-                    getScore(playerHand) >= 21 ||
-                    getScore(computerHand) >= 21
-                ) {
+                if (getScore(playerHand) === 21) {
 
-                    stand();
+                    showMessage("BLACKJACK! THE DEALER'S TURN!");
+
+                    await wait(1000);
+
+                    if (!isCurrentGame(currentSession)) return;
+
+                    await stand();
 
                 }
 
@@ -1026,15 +1082,19 @@
 
             catch(error) {
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
-                showMessage("COULD NOT LOAD CARDS. PLEASE TRY AGAIN.");
+                console.error(error);
 
                 document.getElementById("shuffleArea").classList.remove("active");
 
-                console.log(error);
-
                 busy = false;
+
+                playerTurn = false;
+
+                setButtons(false);
+
+                showMessage("COULD NOT LOAD CARDS. PLEASE TRY AGAIN.");
 
             }
 
@@ -1042,23 +1102,31 @@
 
 
 
-        // DRAW A CARD
+        // [AI-Assisted: GPT-6]
+        // Added a deck-empty check to prevent errors when trying to draw
+        // a card after the deck has run out.
+        // Date: 2026-12-20
 
         function drawCard(hand) {
 
-            if (deck.length > 0) {
+            if (deck.length === 0) {
 
-                let card = deck.pop();
-
-                hand.push(card);
+                throw new Error("No cards left in the deck");
 
             }
+
+            let card = deck.pop();
+
+            hand.push(card);
 
         }
 
 
 
-        // CALCULATE SCORE
+        // [AI-Assisted: GPT-6]
+        // Improved score calculation so Aces can count as either 1 or 11,
+        // and multiplier cards correctly affect the total score.
+        // Date: 2026-12-20
 
         function getScore(hand) {
 
@@ -1086,9 +1154,13 @@
                 }
 
                 else if (
+
                     card.value === "KING" ||
+
                     card.value === "QUEEN" ||
+
                     card.value === "JACK"
+
                 ) {
 
                     total += 10;
@@ -1104,9 +1176,9 @@
             }
 
 
-            // Adjust aces if the score is too high
+            // ADJUST ACES IF THE SCORE IS TOO HIGH
 
-            while (total > 21 && aces > 0) {
+            while (total * multiplier > 21 && aces > 0) {
 
                 total -= 10;
 
@@ -1115,17 +1187,16 @@
             }
 
 
-            // Apply multiplier
-
-            total = total * multiplier;
-
-            return total;
+            return total * multiplier;
 
         }
 
 
 
-        // DISPLAY CARDS
+        // [AI-Assisted: GPT-6]
+        // Improved card display and kept the dealer's second card hidden
+        // until the player finishes their turn.
+        // Date: 2026-12-10
 
         function displayCards(hand, element, hideSecondCard) {
 
@@ -1177,6 +1248,8 @@
 
                     picture.alt = card.value + " of " + card.suit;
 
+                    picture.loading = "eager";
+
                     element.appendChild(picture);
 
                 }
@@ -1187,31 +1260,44 @@
 
 
 
-        // UPDATE SCREEN
+        // [AI-Assisted: GPT-6]
+        // Updated the screen display so the player's score is always visible
+        // while the dealer's score remains hidden until their cards are revealed.
+        // Date: 2026-12-10
 
         function updateScreen() {
 
             displayCards(
+
                 playerHand,
+
                 document.getElementById("playerCards"),
+
                 false
+
             );
 
 
             displayCards(
+
                 computerHand,
+
                 document.getElementById("computerCards"),
+
                 !gameOver
+
             );
 
 
             document.getElementById("playerScore").innerText =
+
                 "SCORE: " + getScore(playerHand);
 
 
             if (gameOver) {
 
                 document.getElementById("computerScore").innerText =
+
                     "SCORE: " + getScore(computerHand);
 
             }
@@ -1219,6 +1305,7 @@
             else {
 
                 document.getElementById("computerScore").innerText =
+
                     "SCORE: ?";
 
             }
@@ -1227,43 +1314,62 @@
 
 
 
-        // PLAYER HITS
+        // [AI-Assisted: GPT-6]
+        // Fixed the HIT function so the player can draw cards and regain
+        // control of both buttons after each valid hit.
+        // Automatically starts the dealer's turn if the player reaches 21.
+        // Date: 2026-12-18
 
         async function hit() {
 
             if (gameOver || busy || !playerTurn) return;
 
+
             busy = true;
 
-
-            document.getElementById("hitButton").disabled = true;
-
-            document.getElementById("standButton").disabled = true;
-
-
-            showMessage("DEALING YOUR CARD...", true);
+            setButtons(false);
 
 
             let currentSession = gameSession;
 
 
+            showMessage("DEALING YOUR CARD...", true);
+
+
             await wait(350);
 
-            if (currentSession !== gameSession) return;
+            if (!isCurrentGame(currentSession)) return;
 
 
-            drawCard(playerHand);
+            try {
+
+                drawCard(playerHand);
+
+            }
+
+            catch(error) {
+
+                console.error(error);
+
+                endGame(currentSession);
+
+                return;
+
+            }
+
 
             updateScreen();
 
 
             await wait(500);
 
-            if (currentSession !== gameSession) return;
+            if (!isCurrentGame(currentSession)) return;
 
 
             let score = getScore(playerHand);
 
+
+            // PLAYER BUSTS
 
             if (score > 21) {
 
@@ -1272,13 +1378,15 @@
 
                 await wait(1000);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
-                endGame();
+                endGame(currentSession);
 
             }
 
+
+            // PLAYER REACHES 21
 
             else if (score === 21) {
 
@@ -1287,25 +1395,27 @@
 
                 await wait(800);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
                 busy = false;
 
-                stand();
+                await stand();
 
             }
 
 
-            else {
+            // PLAYER CAN CHOOSE AGAIN
 
-                showMessage("YOUR TURN! HIT OR STAND.");
+            else {
 
                 busy = false;
 
-                document.getElementById("hitButton").disabled = false;
+                playerTurn = true;
 
-                document.getElementById("standButton").disabled = false;
+                showMessage("YOUR TURN! HIT OR STAND.");
+
+                setButtons(true);
 
             }
 
@@ -1313,47 +1423,50 @@
 
 
 
-        // PLAYER STANDS
+        // [AI-Assisted: GPT-6]
+        // Fixed the STAND function so it only runs when the player chooses
+        // to stand or automatically reaches 21. It reveals the dealer's
+        // hidden card before starting the computer's turn.
+        // Date: 2026-12-20
 
         async function stand() {
 
             if (gameOver || busy || !playerTurn) return;
 
+
             busy = true;
 
             playerTurn = false;
 
-
-            document.getElementById("hitButton").disabled = true;
-
-            document.getElementById("standButton").disabled = true;
+            setButtons(false);
 
 
             let currentSession = gameSession;
 
-
-            // PAUSE BEFORE DEALER PLAYS
 
             showMessage("YOU STAND! LET'S SEE WHAT THE DEALER HAS...", true);
 
 
             await wait(1200);
 
-            if (currentSession !== gameSession) return;
+            if (!isCurrentGame(currentSession)) return;
 
 
             // REVEAL DEALER'S HIDDEN CARD
 
-            gameOver = false;
-
             displayCards(
+
                 computerHand,
+
                 document.getElementById("computerCards"),
+
                 false
+
             );
 
 
             document.getElementById("computerScore").innerText =
+
                 "SCORE: " + getScore(computerHand);
 
 
@@ -1362,10 +1475,8 @@
 
             await wait(1500);
 
-            if (currentSession !== gameSession) return;
+            if (!isCurrentGame(currentSession)) return;
 
-
-            // START DEALER TURN
 
             await computerTurn(currentSession);
 
@@ -1373,7 +1484,10 @@
 
 
 
-        // COMPUTER / DEALER TURN
+        // [AI-Assisted: GPT-6]
+        // Improved the dealer's turn so the computer draws until reaching
+        // at least 17, reveals each new card, and checks for a bust.
+        // Date: 2026-12-26
 
         async function computerTurn(currentSession) {
 
@@ -1384,29 +1498,40 @@
 
             await wait(1000);
 
-            if (currentSession !== gameSession) return;
-
+            if (!isCurrentGame(currentSession)) return;
 
 
             // DEALER DRAWS UNTIL REACHING 17
 
-            while (computerScore < 17 && computerScore <= 21 && deck.length > 0) {
+            while (
+
+                computerScore < 17 &&
+
+                computerScore <= 21 &&
+
+                deck.length > 0
+
+            ) {
 
                 showMessage("DEALER DRAWS A CARD...", true);
 
 
                 await wait(1000);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
                 drawCard(computerHand);
 
 
                 displayCards(
+
                     computerHand,
+
                     document.getElementById("computerCards"),
+
                     false
+
                 );
 
 
@@ -1414,12 +1539,13 @@
 
 
                 document.getElementById("computerScore").innerText =
+
                     "SCORE: " + computerScore;
 
 
                 await wait(1100);
 
-                if (currentSession !== gameSession) return;
+                if (!isCurrentGame(currentSession)) return;
 
 
                 if (computerScore > 21) {
@@ -1428,12 +1554,13 @@
 
                     await wait(1000);
 
+                    if (!isCurrentGame(currentSession)) return;
+
                     break;
 
                 }
 
             }
-
 
 
             // DEALER FINISHES
@@ -1443,37 +1570,44 @@
 
             await wait(1500);
 
-            if (currentSession !== gameSession) return;
+            if (!isCurrentGame(currentSession)) return;
 
 
-            endGame();
+            endGame(currentSession);
 
         }
 
 
 
-        // END GAME AND DETERMINE WINNER
+        // [AI-Assisted: GPT-6]
+        // Fixed the endGame function to reveal all cards, compare scores,
+        // determine the winner, and prevent previous games from showing
+        // outdated results after a restart.
+        // Date: 2026-12-10
 
-        function endGame() {
+        function endGame(currentSession = gameSession) {
+
+            if (!isCurrentGame(currentSession) || gameOver) return;
+
 
             gameOver = true;
 
             busy = true;
 
+            playerTurn = false;
 
-            document.getElementById("hitButton").disabled = true;
 
-            document.getElementById("standButton").disabled = true;
+            setButtons(false);
+
+
+            // REVEAL ALL CARDS AND FINAL SCORES
+
+            updateScreen();
 
 
             let playerScore = getScore(playerHand);
 
             let computerScore = getScore(computerHand);
-
-
-            // Reveal all cards and final scores
-
-            updateScreen();
 
 
             let result = "";
@@ -1510,13 +1644,15 @@
             }
 
 
-
-            // SHOW RESULTS AFTER A SHORT PAUSE
-
             showMessage("GAME OVER!", true);
 
 
+            // SHOW RESULTS AFTER A SHORT PAUSE
+
             setTimeout(function() {
+
+                if (!isCurrentGame(currentSession)) return;
+
 
                 document.getElementById("game").style.display = "none";
 
